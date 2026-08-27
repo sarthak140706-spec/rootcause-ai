@@ -1,0 +1,13 @@
+export type Severity='critical'|'high'|'medium'|'low';
+export type InvestigationStatus='waiting'|'analyzing'|'completed'|'failed';
+export interface Asset{id:string;name:string}
+export interface Anomaly{parameter:string;previous_value:number;current_value:number;anomaly_score:number}
+export interface Cause{name:string;confidence:number}
+export interface Evidence{feature:string;description:string;importance:number;type?:string;change?:string}
+export interface XAIContribution{feature:string;contribution:number}
+export interface Recommendation{priority:Severity;action:string;reason:string;expected_impact?:string;status?:string}
+export interface AgentResult{name:string;status:InvestigationStatus;question?:string;result?:string}
+export interface InvestigationResponse{incident_id:string;status:string;severity:Severity;asset:Asset;anomaly:Anomaly;root_cause:Cause;alternative_causes:Cause[];evidence:Evidence[];xai:XAIContribution[];recommendations:Recommendation[];agents:AgentResult[];started_at?:string;completed_at?:string}
+export interface DashboardData{operational_health:number;active_anomalies:number;critical_issues:number;assets_monitored:number}
+export interface DatasetSummary{filename:string;rows:number;columns:number;size:string;status:string;column_names:string[];validation:{schema_valid:boolean;missing_values:number;duplicate_records:number;numeric_features:number;timestamp_column:string}}
+export interface FailureScenario{scenario:'cooling'|'bearing'|'pressure'|'random';asset:Asset;parameters:Array<{name:string;unit:string;previous:number;current:number}>}
