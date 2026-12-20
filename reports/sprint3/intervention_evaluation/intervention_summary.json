@@ -1,0 +1,55 @@
+{
+    "experiment": "Sprint 3.2 held-out intervention evaluation",
+    "dataset_sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "cohort": "rca_test",
+    "total_rca_test_records": 65,
+    "supported_intervention_records": 61,
+    "excluded_rnf_records": 4,
+    "oracle_conditioned_intervention_assignment": true,
+    "end_to_end_diagnostic_accuracy_evaluated": false,
+    "research_only": true,
+    "overall": {
+        "target_verified": 61,
+        "target_verification_rate": 1.0,
+        "all_rule_indicators_cleared": 45,
+        "system_rule_indicator_clearance_rate": 0.7377049180327869,
+        "newly_activated_cross_conditions": 1
+    },
+    "per_fault": {
+        "HDF": {
+            "records": 21,
+            "verified": 21,
+            "verification_rate": 1.0,
+            "all_rule_indicators_cleared": 19,
+            "system_rule_indicator_clearance_rate": 0.9047619047619048
+        },
+        "OSF": {
+            "records": 16,
+            "verified": 16,
+            "verification_rate": 1.0,
+            "all_rule_indicators_cleared": 3,
+            "system_rule_indicator_clearance_rate": 0.1875
+        },
+        "PWF": {
+            "records": 16,
+            "verified": 16,
+            "verification_rate": 1.0,
+            "all_rule_indicators_cleared": 15,
+            "system_rule_indicator_clearance_rate": 0.9375
+        },
+        "TWF": {
+            "records": 8,
+            "verified": 8,
+            "verification_rate": 1.0,
+            "all_rule_indicators_cleared": 8,
+            "system_rule_indicator_clearance_rate": 1.0
+        }
+    },
+    "limitations": [
+        "Ground-truth labels assign interventions.",
+        "Results do not measure diagnostic prediction accuracy.",
+        "TWF wear threshold is a proxy, not exact event reconstruction.",
+        "Rule-indicator clearance is not physical machine validation.",
+        "The AI4I dataset is a synthetic tabular dataset."
+    ]
+}
