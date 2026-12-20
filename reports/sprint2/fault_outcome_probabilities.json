@@ -1,0 +1,399 @@
+{
+    "experiment": "RootCause AI - Information Gain Diagnostics",
+    "version": "1.0",
+    "created_at_utc": "2026-12-20T07:00:56.955707+00:00",
+    "dataset_sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "methodology": {
+        "prior_estimation": "empirical_fault_frequency",
+        "conditional_probability_estimation": "laplace_smoothing",
+        "laplace_alpha": 1.0,
+        "outcome_classification": "normal_training_quantile_boundaries",
+        "training_partition": "rca_train",
+        "held_out_test_data_used": false
+    },
+    "training_metadata": {
+        "total_records": 259,
+        "fault_counts": {
+            "TWF": 34,
+            "HDF": 85,
+            "PWF": 64,
+            "OSF": 62,
+            "RNF": 14
+        },
+        "fault_priors": {
+            "TWF": 0.13127413127413126,
+            "HDF": 0.3281853281853282,
+            "PWF": 0.2471042471042471,
+            "OSF": 0.23938223938223938,
+            "RNF": 0.05405405405405406
+        },
+        "machine_failure_label_counts": {
+            "1": 245,
+            "0": 14
+        },
+        "single_fault_label_verified": true,
+        "rnf_machine_failure_label_discrepancy": "Retained original RNF labels; 14 RNF training records have Machine failure=0."
+    },
+    "diagnostic_tests": {
+        "T1": {
+            "name": "Air temperature",
+            "feature": "Air temperature [K]",
+            "unit": "K",
+            "outcomes": {
+                "TWF": {
+                    "sample_count": 34,
+                    "counts": {
+                        "LOW": 3,
+                        "NORMAL": 27,
+                        "HIGH": 4
+                    },
+                    "probabilities": {
+                        "LOW": 0.10810810810810811,
+                        "NORMAL": 0.7567567567567568,
+                        "HIGH": 0.13513513513513514
+                    }
+                },
+                "HDF": {
+                    "sample_count": 85,
+                    "counts": {
+                        "LOW": 0,
+                        "NORMAL": 55,
+                        "HIGH": 30
+                    },
+                    "probabilities": {
+                        "LOW": 0.011363636363636364,
+                        "NORMAL": 0.6363636363636364,
+                        "HIGH": 0.3522727272727273
+                    }
+                },
+                "PWF": {
+                    "sample_count": 64,
+                    "counts": {
+                        "LOW": 7,
+                        "NORMAL": 48,
+                        "HIGH": 9
+                    },
+                    "probabilities": {
+                        "LOW": 0.11940298507462686,
+                        "NORMAL": 0.7313432835820896,
+                        "HIGH": 0.14925373134328357
+                    }
+                },
+                "OSF": {
+                    "sample_count": 62,
+                    "counts": {
+                        "LOW": 7,
+                        "NORMAL": 49,
+                        "HIGH": 6
+                    },
+                    "probabilities": {
+                        "LOW": 0.12307692307692308,
+                        "NORMAL": 0.7692307692307693,
+                        "HIGH": 0.1076923076923077
+                    }
+                },
+                "RNF": {
+                    "sample_count": 14,
+                    "counts": {
+                        "LOW": 0,
+                        "NORMAL": 11,
+                        "HIGH": 3
+                    },
+                    "probabilities": {
+                        "LOW": 0.058823529411764705,
+                        "NORMAL": 0.7058823529411765,
+                        "HIGH": 0.23529411764705882
+                    }
+                }
+            }
+        },
+        "T2": {
+            "name": "Process temperature",
+            "feature": "Process temperature [K]",
+            "unit": "K",
+            "outcomes": {
+                "TWF": {
+                    "sample_count": 34,
+                    "counts": {
+                        "LOW": 4,
+                        "NORMAL": 28,
+                        "HIGH": 2
+                    },
+                    "probabilities": {
+                        "LOW": 0.13513513513513514,
+                        "NORMAL": 0.7837837837837838,
+                        "HIGH": 0.08108108108108109
+                    }
+                },
+                "HDF": {
+                    "sample_count": 85,
+                    "counts": {
+                        "LOW": 0,
+                        "NORMAL": 81,
+                        "HIGH": 4
+                    },
+                    "probabilities": {
+                        "LOW": 0.011363636363636364,
+                        "NORMAL": 0.9318181818181818,
+                        "HIGH": 0.056818181818181816
+                    }
+                },
+                "PWF": {
+                    "sample_count": 64,
+                    "counts": {
+                        "LOW": 10,
+                        "NORMAL": 43,
+                        "HIGH": 11
+                    },
+                    "probabilities": {
+                        "LOW": 0.16417910447761194,
+                        "NORMAL": 0.6567164179104478,
+                        "HIGH": 0.1791044776119403
+                    }
+                },
+                "OSF": {
+                    "sample_count": 62,
+                    "counts": {
+                        "LOW": 4,
+                        "NORMAL": 53,
+                        "HIGH": 5
+                    },
+                    "probabilities": {
+                        "LOW": 0.07692307692307693,
+                        "NORMAL": 0.8307692307692308,
+                        "HIGH": 0.09230769230769231
+                    }
+                },
+                "RNF": {
+                    "sample_count": 14,
+                    "counts": {
+                        "LOW": 1,
+                        "NORMAL": 8,
+                        "HIGH": 5
+                    },
+                    "probabilities": {
+                        "LOW": 0.11764705882352941,
+                        "NORMAL": 0.5294117647058824,
+                        "HIGH": 0.35294117647058826
+                    }
+                }
+            }
+        },
+        "T3": {
+            "name": "Rotational speed",
+            "feature": "Rotational speed [rpm]",
+            "unit": "rpm",
+            "outcomes": {
+                "TWF": {
+                    "sample_count": 34,
+                    "counts": {
+                        "LOW": 1,
+                        "NORMAL": 28,
+                        "HIGH": 5
+                    },
+                    "probabilities": {
+                        "LOW": 0.05405405405405406,
+                        "NORMAL": 0.7837837837837838,
+                        "HIGH": 0.16216216216216217
+                    }
+                },
+                "HDF": {
+                    "sample_count": 85,
+                    "counts": {
+                        "LOW": 70,
+                        "NORMAL": 15,
+                        "HIGH": 0
+                    },
+                    "probabilities": {
+                        "LOW": 0.8068181818181818,
+                        "NORMAL": 0.18181818181818182,
+                        "HIGH": 0.011363636363636364
+                    }
+                },
+                "PWF": {
+                    "sample_count": 64,
+                    "counts": {
+                        "LOW": 25,
+                        "NORMAL": 13,
+                        "HIGH": 26
+                    },
+                    "probabilities": {
+                        "LOW": 0.3880597014925373,
+                        "NORMAL": 0.208955223880597,
+                        "HIGH": 0.40298507462686567
+                    }
+                },
+                "OSF": {
+                    "sample_count": 62,
+                    "counts": {
+                        "LOW": 38,
+                        "NORMAL": 24,
+                        "HIGH": 0
+                    },
+                    "probabilities": {
+                        "LOW": 0.6,
+                        "NORMAL": 0.38461538461538464,
+                        "HIGH": 0.015384615384615385
+                    }
+                },
+                "RNF": {
+                    "sample_count": 14,
+                    "counts": {
+                        "LOW": 2,
+                        "NORMAL": 12,
+                        "HIGH": 0
+                    },
+                    "probabilities": {
+                        "LOW": 0.17647058823529413,
+                        "NORMAL": 0.7647058823529411,
+                        "HIGH": 0.058823529411764705
+                    }
+                }
+            }
+        },
+        "T4": {
+            "name": "Torque",
+            "feature": "Torque [Nm]",
+            "unit": "Nm",
+            "outcomes": {
+                "TWF": {
+                    "sample_count": 34,
+                    "counts": {
+                        "LOW": 5,
+                        "NORMAL": 29,
+                        "HIGH": 0
+                    },
+                    "probabilities": {
+                        "LOW": 0.16216216216216217,
+                        "NORMAL": 0.8108108108108109,
+                        "HIGH": 0.02702702702702703
+                    }
+                },
+                "HDF": {
+                    "sample_count": 85,
+                    "counts": {
+                        "LOW": 0,
+                        "NORMAL": 42,
+                        "HIGH": 43
+                    },
+                    "probabilities": {
+                        "LOW": 0.011363636363636364,
+                        "NORMAL": 0.48863636363636365,
+                        "HIGH": 0.5
+                    }
+                },
+                "PWF": {
+                    "sample_count": 64,
+                    "counts": {
+                        "LOW": 26,
+                        "NORMAL": 0,
+                        "HIGH": 38
+                    },
+                    "probabilities": {
+                        "LOW": 0.40298507462686567,
+                        "NORMAL": 0.014925373134328358,
+                        "HIGH": 0.582089552238806
+                    }
+                },
+                "OSF": {
+                    "sample_count": 62,
+                    "counts": {
+                        "LOW": 0,
+                        "NORMAL": 8,
+                        "HIGH": 54
+                    },
+                    "probabilities": {
+                        "LOW": 0.015384615384615385,
+                        "NORMAL": 0.13846153846153847,
+                        "HIGH": 0.8461538461538461
+                    }
+                },
+                "RNF": {
+                    "sample_count": 14,
+                    "counts": {
+                        "LOW": 0,
+                        "NORMAL": 12,
+                        "HIGH": 2
+                    },
+                    "probabilities": {
+                        "LOW": 0.058823529411764705,
+                        "NORMAL": 0.7647058823529411,
+                        "HIGH": 0.17647058823529413
+                    }
+                }
+            }
+        },
+        "T5": {
+            "name": "Tool wear",
+            "feature": "Tool wear [min]",
+            "unit": "min",
+            "outcomes": {
+                "TWF": {
+                    "sample_count": 34,
+                    "counts": {
+                        "LOW": 0,
+                        "NORMAL": 0,
+                        "HIGH": 34
+                    },
+                    "probabilities": {
+                        "LOW": 0.02702702702702703,
+                        "NORMAL": 0.02702702702702703,
+                        "HIGH": 0.9459459459459459
+                    }
+                },
+                "HDF": {
+                    "sample_count": 85,
+                    "counts": {
+                        "LOW": 7,
+                        "NORMAL": 73,
+                        "HIGH": 5
+                    },
+                    "probabilities": {
+                        "LOW": 0.09090909090909091,
+                        "NORMAL": 0.8409090909090909,
+                        "HIGH": 0.06818181818181818
+                    }
+                },
+                "PWF": {
+                    "sample_count": 64,
+                    "counts": {
+                        "LOW": 9,
+                        "NORMAL": 52,
+                        "HIGH": 3
+                    },
+                    "probabilities": {
+                        "LOW": 0.14925373134328357,
+                        "NORMAL": 0.7910447761194029,
+                        "HIGH": 0.05970149253731343
+                    }
+                },
+                "OSF": {
+                    "sample_count": 62,
+                    "counts": {
+                        "LOW": 0,
+                        "NORMAL": 9,
+                        "HIGH": 53
+                    },
+                    "probabilities": {
+                        "LOW": 0.015384615384615385,
+                        "NORMAL": 0.15384615384615385,
+                        "HIGH": 0.8307692307692308
+                    }
+                },
+                "RNF": {
+                    "sample_count": 14,
+                    "counts": {
+                        "LOW": 2,
+                        "NORMAL": 11,
+                        "HIGH": 1
+                    },
+                    "probabilities": {
+                        "LOW": 0.17647058823529413,
+                        "NORMAL": 0.7058823529411765,
+                        "HIGH": 0.11764705882352941
+                    }
+                }
+            }
+        }
+    }
+}
