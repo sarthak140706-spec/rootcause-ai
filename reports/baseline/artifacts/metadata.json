@@ -1,0 +1,26 @@
+{
+    "experiment": "rootcause_ai_baseline_v2",
+    "dataset": "ai4i_processed.csv",
+    "dataset_sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "manifest_version": 2,
+    "random_state": 42,
+    "anomaly_model": "IsolationForest",
+    "n_estimators": 300,
+    "anomaly_threshold": 0.5979768733107451,
+    "threshold_percentile": 99,
+    "anomaly_feature_count": 9,
+    "historical_feature_count": 8,
+    "normal_training_records": 7714,
+    "normal_testing_records": 1929,
+    "rca_training_records": 259,
+    "rca_testing_records": 65,
+    "failure_class_distribution": {
+        "HDF": 85,
+        "PWF": 64,
+        "OSF": 62,
+        "TWF": 34,
+        "RNF": 14
+    },
+    "training_only_fitting": true,
+    "test_data_used_for_fitting": false
+}

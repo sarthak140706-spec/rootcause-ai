@@ -156,3 +156,7 @@ desktop.ini
 # =========================
 coverage/
 reports/
+!reports/
+!reports/baseline/
+!reports/baseline/**
+reports/baseline/artifacts/*.joblib
