@@ -1,0 +1,415 @@
+{
+    "experiment": "Sprint 3.3: Intervention Robustness Evaluation",
+    "dataset_sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "cohort": "Leakage-controlled RCA held-out test cohort",
+    "total_rca_test_records": 65,
+    "supported_records": 61,
+    "excluded_rnf_records": 4,
+    "supported_faults": [
+        "HDF",
+        "PWF",
+        "TWF",
+        "OSF"
+    ],
+    "perturbation_levels": [
+        0.0,
+        0.001,
+        0.005,
+        0.01
+    ],
+    "repetitions_per_nonzero_level": 100,
+    "random_seed": 20261220,
+    "total_evaluations": 18361,
+    "expected_evaluations": 18361,
+    "perturbation_model": {
+        "type": "multiplicative",
+        "distribution": "uniform",
+        "formula": "x_perturbed = x_original * (1 + level * u)",
+        "standardized_noise_range": [
+            -1.0,
+            1.0
+        ],
+        "paired_random_draws_across_levels": true,
+        "product_type_perturbed": false
+    },
+    "intervention_assignment": "Ground-truth fault labels assign the intervention for this oracle-conditioned robustness experiment.",
+    "target_verification_definition": "Intervention engine returns VERIFIED.",
+    "cross_fault_activation_definition": "A non-target rule condition changes from false before intervention to true after intervention.",
+    "all_rule_indicator_clearance_definition": "All four engine conditions are false after intervention. The TWF condition is a wear-threshold proxy, not an exact reconstruction of the stochastic TWF label.",
+    "research_only": true,
+    "limitations": [
+        "Perturbations are synthetic stress tests, not measured sensor noise.",
+        "The experiment does not evaluate end-to-end diagnosis accuracy.",
+        "Ground-truth labels assign interventions.",
+        "The intervention engine evaluates deterministic dataset-rule conditions.",
+        "TWF wear-threshold condition is a proxy, not exact stochastic event reconstruction.",
+        "The dataset is synthetic tabular data, not a temporal physical machine simulator.",
+        "Product type remains unchanged during perturbations.",
+        "Tool wear equal to zero remains zero under multiplicative perturbation.",
+        "Only three H-type held-out records are available.",
+        "There are no H-type OSF records in the held-out cohort.",
+        "All-rule-indicator clearance must not be interpreted as physical machine recovery."
+    ],
+    "overall_results": [
+        {
+            "perturbation_level": 0.0,
+            "evaluations": 61,
+            "target_active_before": 61,
+            "target_active_before_rate": 1.0,
+            "verified": 61,
+            "verification_rate_all": 1.0,
+            "verification_rate_active_targets": 1.0,
+            "inconclusive": 0,
+            "rejected": 0,
+            "cross_fault_activation_count": 1,
+            "cross_fault_activation_rate": 0.01639344262295082,
+            "all_rule_indicators_cleared": 45,
+            "all_rule_indicator_clearance_rate": 0.7377049180327869
+        },
+        {
+            "perturbation_level": 0.001,
+            "evaluations": 6100,
+            "target_active_before": 5712,
+            "target_active_before_rate": 0.9363934426229508,
+            "verified": 5702,
+            "verification_rate_all": 0.9347540983606557,
+            "verification_rate_active_targets": 0.998249299719888,
+            "inconclusive": 388,
+            "rejected": 10,
+            "cross_fault_activation_count": 100,
+            "cross_fault_activation_rate": 0.01639344262295082,
+            "all_rule_indicators_cleared": 4529,
+            "all_rule_indicator_clearance_rate": 0.7424590163934426
+        },
+        {
+            "perturbation_level": 0.005,
+            "evaluations": 6100,
+            "target_active_before": 5162,
+            "target_active_before_rate": 0.8462295081967213,
+            "verified": 5154,
+            "verification_rate_all": 0.8449180327868853,
+            "verification_rate_active_targets": 0.9984502130956994,
+            "inconclusive": 938,
+            "rejected": 8,
+            "cross_fault_activation_count": 81,
+            "cross_fault_activation_rate": 0.013278688524590163,
+            "all_rule_indicators_cleared": 4296,
+            "all_rule_indicator_clearance_rate": 0.7042622950819672
+        },
+        {
+            "perturbation_level": 0.01,
+            "evaluations": 6100,
+            "target_active_before": 4974,
+            "target_active_before_rate": 0.8154098360655738,
+            "verified": 4966,
+            "verification_rate_all": 0.8140983606557377,
+            "verification_rate_active_targets": 0.9983916365098512,
+            "inconclusive": 1126,
+            "rejected": 8,
+            "cross_fault_activation_count": 76,
+            "cross_fault_activation_rate": 0.012459016393442624,
+            "all_rule_indicators_cleared": 4168,
+            "all_rule_indicator_clearance_rate": 0.6832786885245902
+        }
+    ],
+    "per_fault_results": [
+        {
+            "perturbation_level": 0.0,
+            "ground_truth_fault": "HDF",
+            "evaluations": 21,
+            "target_active_before": 21,
+            "verified": 21,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.9047619047619048
+        },
+        {
+            "perturbation_level": 0.0,
+            "ground_truth_fault": "OSF",
+            "evaluations": 16,
+            "target_active_before": 16,
+            "verified": 16,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.1875
+        },
+        {
+            "perturbation_level": 0.0,
+            "ground_truth_fault": "PWF",
+            "evaluations": 16,
+            "target_active_before": 16,
+            "verified": 16,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 1,
+            "cross_fault_activation_rate": 0.0625,
+            "all_rule_indicator_clearance_rate": 0.9375
+        },
+        {
+            "perturbation_level": 0.0,
+            "ground_truth_fault": "TWF",
+            "evaluations": 8,
+            "target_active_before": 8,
+            "verified": 8,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 1.0
+        },
+        {
+            "perturbation_level": 0.001,
+            "ground_truth_fault": "HDF",
+            "evaluations": 2100,
+            "target_active_before": 1716,
+            "verified": 1716,
+            "verification_rate": 0.8171428571428572,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.9047619047619048
+        },
+        {
+            "perturbation_level": 0.001,
+            "ground_truth_fault": "OSF",
+            "evaluations": 1600,
+            "target_active_before": 1600,
+            "verified": 1590,
+            "verification_rate": 0.99375,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.205625
+        },
+        {
+            "perturbation_level": 0.001,
+            "ground_truth_fault": "PWF",
+            "evaluations": 1600,
+            "target_active_before": 1596,
+            "verified": 1596,
+            "verification_rate": 0.9975,
+            "cross_fault_activations": 100,
+            "cross_fault_activation_rate": 0.0625,
+            "all_rule_indicator_clearance_rate": 0.9375
+        },
+        {
+            "perturbation_level": 0.001,
+            "ground_truth_fault": "TWF",
+            "evaluations": 800,
+            "target_active_before": 800,
+            "verified": 800,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 1.0
+        },
+        {
+            "perturbation_level": 0.005,
+            "ground_truth_fault": "HDF",
+            "evaluations": 2100,
+            "target_active_before": 1245,
+            "verified": 1245,
+            "verification_rate": 0.5928571428571429,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.9047619047619048
+        },
+        {
+            "perturbation_level": 0.005,
+            "ground_truth_fault": "OSF",
+            "evaluations": 1600,
+            "target_active_before": 1584,
+            "verified": 1576,
+            "verification_rate": 0.985,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.148125
+        },
+        {
+            "perturbation_level": 0.005,
+            "ground_truth_fault": "PWF",
+            "evaluations": 1600,
+            "target_active_before": 1533,
+            "verified": 1533,
+            "verification_rate": 0.958125,
+            "cross_fault_activations": 81,
+            "cross_fault_activation_rate": 0.050625,
+            "all_rule_indicator_clearance_rate": 0.849375
+        },
+        {
+            "perturbation_level": 0.005,
+            "ground_truth_fault": "TWF",
+            "evaluations": 800,
+            "target_active_before": 800,
+            "verified": 800,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 1.0
+        },
+        {
+            "perturbation_level": 0.01,
+            "ground_truth_fault": "HDF",
+            "evaluations": 2100,
+            "target_active_before": 1144,
+            "verified": 1144,
+            "verification_rate": 0.5447619047619048,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.9047619047619048
+        },
+        {
+            "perturbation_level": 0.01,
+            "ground_truth_fault": "OSF",
+            "evaluations": 1600,
+            "target_active_before": 1549,
+            "verified": 1541,
+            "verification_rate": 0.963125,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.128125
+        },
+        {
+            "perturbation_level": 0.01,
+            "ground_truth_fault": "PWF",
+            "evaluations": 1600,
+            "target_active_before": 1481,
+            "verified": 1481,
+            "verification_rate": 0.925625,
+            "cross_fault_activations": 76,
+            "cross_fault_activation_rate": 0.0475,
+            "all_rule_indicator_clearance_rate": 0.7975
+        },
+        {
+            "perturbation_level": 0.01,
+            "ground_truth_fault": "TWF",
+            "evaluations": 800,
+            "target_active_before": 800,
+            "verified": 800,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.98375
+        }
+    ],
+    "per_product_type_results": [
+        {
+            "perturbation_level": 0.0,
+            "product_type": "H",
+            "evaluations": 3,
+            "verified": 3,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 1.0
+        },
+        {
+            "perturbation_level": 0.0,
+            "product_type": "L",
+            "evaluations": 44,
+            "verified": 44,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.7272727272727273
+        },
+        {
+            "perturbation_level": 0.0,
+            "product_type": "M",
+            "evaluations": 14,
+            "verified": 14,
+            "verification_rate": 1.0,
+            "cross_fault_activations": 1,
+            "cross_fault_activation_rate": 0.07142857142857142,
+            "all_rule_indicator_clearance_rate": 0.7142857142857143
+        },
+        {
+            "perturbation_level": 0.001,
+            "product_type": "H",
+            "evaluations": 300,
+            "verified": 293,
+            "verification_rate": 0.9766666666666667,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 1.0
+        },
+        {
+            "perturbation_level": 0.001,
+            "product_type": "L",
+            "evaluations": 4400,
+            "verified": 4126,
+            "verification_rate": 0.9377272727272727,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.7372727272727273
+        },
+        {
+            "perturbation_level": 0.001,
+            "product_type": "M",
+            "evaluations": 1400,
+            "verified": 1283,
+            "verification_rate": 0.9164285714285715,
+            "cross_fault_activations": 100,
+            "cross_fault_activation_rate": 0.07142857142857142,
+            "all_rule_indicator_clearance_rate": 0.7035714285714286
+        },
+        {
+            "perturbation_level": 0.005,
+            "product_type": "H",
+            "evaluations": 300,
+            "verified": 232,
+            "verification_rate": 0.7733333333333333,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.9166666666666666
+        },
+        {
+            "perturbation_level": 0.005,
+            "product_type": "L",
+            "evaluations": 4400,
+            "verified": 3734,
+            "verification_rate": 0.8486363636363636,
+            "cross_fault_activations": 13,
+            "cross_fault_activation_rate": 0.0029545454545454545,
+            "all_rule_indicator_clearance_rate": 0.6990909090909091
+        },
+        {
+            "perturbation_level": 0.005,
+            "product_type": "M",
+            "evaluations": 1400,
+            "verified": 1188,
+            "verification_rate": 0.8485714285714285,
+            "cross_fault_activations": 68,
+            "cross_fault_activation_rate": 0.04857142857142857,
+            "all_rule_indicator_clearance_rate": 0.675
+        },
+        {
+            "perturbation_level": 0.01,
+            "product_type": "H",
+            "evaluations": 300,
+            "verified": 219,
+            "verification_rate": 0.73,
+            "cross_fault_activations": 0,
+            "cross_fault_activation_rate": 0.0,
+            "all_rule_indicator_clearance_rate": 0.8866666666666667
+        },
+        {
+            "perturbation_level": 0.01,
+            "product_type": "L",
+            "evaluations": 4400,
+            "verified": 3588,
+            "verification_rate": 0.8154545454545454,
+            "cross_fault_activations": 38,
+            "cross_fault_activation_rate": 0.008636363636363636,
+            "all_rule_indicator_clearance_rate": 0.6720454545454545
+        },
+        {
+            "perturbation_level": 0.01,
+            "product_type": "M",
+            "evaluations": 1400,
+            "verified": 1159,
+            "verification_rate": 0.8278571428571428,
+            "cross_fault_activations": 38,
+            "cross_fault_activation_rate": 0.027142857142857142,
+            "all_rule_indicator_clearance_rate": 0.675
+        }
+    ]
+}
