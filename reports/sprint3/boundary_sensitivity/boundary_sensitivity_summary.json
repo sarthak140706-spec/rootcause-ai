@@ -1,0 +1,106 @@
+{
+    "experiment": "Sprint 3.4 intervention boundary sensitivity analysis",
+    "method": "One-parameter-at-a-time threshold sensitivity analysis",
+    "dataset": "AI4I processed dataset",
+    "dataset_sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "cohort": "rca_test",
+    "total_rca_test_records": 65,
+    "supported_intervention_records": 61,
+    "excluded_rnf_records": 4,
+    "scenario_count": 43,
+    "evaluations_per_scenario": 61,
+    "total_evaluations": 2623,
+    "threshold_adjustments_percent": [
+        -5,
+        -2,
+        -1,
+        1,
+        2,
+        5
+    ],
+    "one_parameter_at_a_time": true,
+    "combined_threshold_variations_included": false,
+    "ground_truth_used_for_intervention_assignment": true,
+    "end_to_end_diagnostic_accuracy_evaluated": false,
+    "research_only": true,
+    "baseline_reproduction_audit": {
+        "passed": true,
+        "records_compared": 61,
+        "field_comparisons": {
+            "outcome": true,
+            "target_verified": true,
+            "target_condition_active_before": true,
+            "all_rule_indicators_cleared": true,
+            "before_conditions": true,
+            "after_conditions": true,
+            "newly_activated_conditions": true
+        },
+        "verified": 61,
+        "all_rule_indicators_cleared": 45,
+        "cross_fault_activations": 1
+    },
+    "original_thresholds": {
+        "hdf_temperature_differential_k": 8.6,
+        "hdf_min_rotational_speed_rpm": 1380.0,
+        "pwf_min_power_w": 3500.0,
+        "pwf_max_power_w": 9000.0,
+        "osf_type_l_threshold": 11000.0,
+        "osf_type_m_threshold": 12000.0,
+        "osf_type_h_threshold": 13000.0
+    },
+    "parameter_metadata": {
+        "hdf_temperature_differential_k": {
+            "fault": "HDF",
+            "unit": "K",
+            "description": "Minimum thermal differential used by the dataset-defined HDF condition."
+        },
+        "hdf_min_rotational_speed_rpm": {
+            "fault": "HDF",
+            "unit": "rpm",
+            "description": "Rotational-speed boundary used by the dataset-defined HDF condition."
+        },
+        "pwf_min_power_w": {
+            "fault": "PWF",
+            "unit": "W",
+            "description": "Lower mechanical-power boundary used by the dataset-defined PWF condition."
+        },
+        "pwf_max_power_w": {
+            "fault": "PWF",
+            "unit": "W",
+            "description": "Upper mechanical-power boundary used by the dataset-defined PWF condition."
+        },
+        "osf_type_l_threshold": {
+            "fault": "OSF",
+            "unit": "min_Nm",
+            "description": "OSF tool-wear torque threshold for product Type L."
+        },
+        "osf_type_m_threshold": {
+            "fault": "OSF",
+            "unit": "min_Nm",
+            "description": "OSF tool-wear torque threshold for product Type M."
+        },
+        "osf_type_h_threshold": {
+            "fault": "OSF",
+            "unit": "min_Nm",
+            "description": "OSF tool-wear torque threshold for product Type H."
+        }
+    },
+    "baseline_results": {
+        "evaluations": 61,
+        "verified": 61,
+        "verification_rate_all": 1.0,
+        "all_rule_indicators_cleared": 45,
+        "cross_fault_activations": 1
+    },
+    "limitations": [
+        "Ground-truth fault labels assign interventions; this is not an end-to-end diagnosis evaluation.",
+        "Thresholds reproduce AI4I synthetic dataset rules and are not certified industrial safety limits.",
+        "Threshold sensitivity does not establish real-world physical validity.",
+        "TWF uses the wear >= 200 minute proxy and does not reconstruct the original stochastic failure event.",
+        "Only three Type H records are present in the supported held-out cohort.",
+        "No Type H OSF records are present in the held-out cohort; Type H OSF performance cannot be inferred.",
+        "The held-out cohort contains only 61 supported records, limiting generalization.",
+        "One-parameter-at-a-time analysis does not measure interactions among simultaneous threshold changes.",
+        "Rule-indicator clearance is not physical machine recovery."
+    ]
+}
