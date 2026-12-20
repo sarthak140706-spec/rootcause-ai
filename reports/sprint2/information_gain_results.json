@@ -1,0 +1,250 @@
+{
+    "experiment": "RootCause AI - Information Gain Diagnostics",
+    "version": "1.0",
+    "created_at_utc": "2026-12-20T07:04:46.491659+00:00",
+    "methodology": {
+        "entropy_measure": "Shannon entropy",
+        "entropy_unit": "bits",
+        "posterior_estimation": "Bayes theorem",
+        "information_gain": "Initial entropy minus expected posterior entropy",
+        "fault_prior_source": "fault_outcome_probabilities.json",
+        "conditional_probability_source": "fault_outcome_probabilities.json",
+        "held_out_test_data_used": false
+    },
+    "fault_hypotheses": [
+        "TWF",
+        "HDF",
+        "PWF",
+        "OSF",
+        "RNF"
+    ],
+    "initial_entropy_bits": 2.1317306570803423,
+    "diagnostic_test_count": 5,
+    "ranking": [
+        {
+            "test_id": "T5",
+            "test_name": "Tool wear",
+            "feature": "Tool wear [min]",
+            "initial_entropy_bits": 2.1317306570803423,
+            "expected_posterior_entropy_bits": 1.5981519191961566,
+            "expected_information_gain_bits": 0.5335787378841856,
+            "outcomes": {
+                "LOW": {
+                    "marginal_probability": 0.08348596463823192,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.04249755643681784,
+                        "HDF": 0.35736581549142277,
+                        "PWF": 0.44176564373303184,
+                        "OSF": 0.044112848174687844,
+                        "RNF": 0.11425813616403968
+                    },
+                    "posterior_entropy_bits": 1.8010546743720535
+                },
+                "NORMAL": {
+                    "marginal_probability": 0.5499763389863762,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.006451094787885644,
+                        "HDF": 0.5017925434440595,
+                        "PWF": 0.35541624243143105,
+                        "OSF": 0.06696294770773606,
+                        "RNF": 0.06937717162888783
+                    },
+                    "posterior_entropy_bits": 1.6048199721513348
+                },
+                "HIGH": {
+                    "marginal_probability": 0.36653769637539185,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.3387870702367335,
+                        "HDF": 0.06104767012382699,
+                        "PWF": 0.040248226881755174,
+                        "OSF": 0.5425673834860453,
+                        "RNF": 0.01734964927163895
+                    },
+                    "posterior_entropy_bits": 1.5419317710371894
+                }
+            },
+            "rank": 1
+        },
+        {
+            "test_id": "T4",
+            "test_name": "Torque",
+            "feature": "Torque [Nm]",
+            "initial_entropy_bits": 2.1317306570803423,
+            "expected_posterior_entropy_bits": 1.6725065125356353,
+            "expected_information_gain_bits": 0.45922414454470695,
+            "outcomes": {
+                "LOW": {
+                    "marginal_probability": 0.1314588530739493,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.16193429704880893,
+                        "HDF": 0.02836917135798263,
+                        "PWF": 0.7574942358876682,
+                        "OSF": 0.02801487763423588,
+                        "RNF": 0.02418741807130422
+                    },
+                    "posterior_entropy_bits": 1.1490186824284292
+                },
+                "NORMAL": {
+                    "marginal_probability": 0.34497057951664883,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.30854365889983465,
+                        "HDF": 0.46486075881594413,
+                        "PWF": 0.010691123562698399,
+                        "OSF": 0.09608133305650056,
+                        "RNF": 0.11982312566502229
+                    },
+                    "posterior_entropy_bits": 1.7986584536268881
+                },
+                "HIGH": {
+                    "marginal_probability": 0.5235705674094019,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.006776449469744827,
+                        "HDF": 0.31341078797569827,
+                        "PWF": 0.27472285400784646,
+                        "OSF": 0.3868708731211334,
+                        "RNF": 0.018219035425576926
+                    },
+                    "posterior_entropy_bits": 1.7208255035053515
+                }
+            },
+            "rank": 2
+        },
+        {
+            "test_id": "T3",
+            "test_name": "Rotational speed",
+            "feature": "Rotational speed [rpm]",
+            "initial_entropy_bits": 2.1317306570803423,
+            "expected_posterior_entropy_bits": 1.7875976531617506,
+            "expected_information_gain_bits": 0.3441330039185917,
+            "outcomes": {
+                "LOW": {
+                    "marginal_probability": 0.520941283487258,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.013621302846819668,
+                        "HDF": 0.5082835593550464,
+                        "PWF": 0.18407295295719786,
+                        "OSF": 0.27571119468180283,
+                        "RNF": 0.01831099015913302
+                    },
+                    "posterior_entropy_bits": 1.6482601533653938
+                },
+                "NORMAL": {
+                    "marginal_probability": 0.3475998634387928,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.29600280709283205,
+                        "HDF": 0.17166306994411892,
+                        "PWF": 0.1485435660552446,
+                        "OSF": 0.2648737866558577,
+                        "RNF": 0.11891677025194673
+                    },
+                    "posterior_entropy_bits": 2.237924398181109
+                },
+                "HIGH": {
+                    "marginal_probability": 0.1314588530739493,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.16193429704880893,
+                        "HDF": 0.02836917135798263,
+                        "PWF": 0.7574942358876682,
+                        "OSF": 0.02801487763423588,
+                        "RNF": 0.02418741807130422
+                    },
+                    "posterior_entropy_bits": 1.1490186824284292
+                }
+            },
+            "rank": 3
+        },
+        {
+            "test_id": "T2",
+            "test_name": "Process temperature",
+            "feature": "Process temperature [K]",
+            "initial_entropy_bits": 2.1317306570803423,
+            "expected_posterior_entropy_bits": 2.0522201587025344,
+            "expected_information_gain_bits": 0.07951049837780788,
+            "outcomes": {
+                "LOW": {
+                    "marginal_probability": 0.08681179909201171,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.20434719306617366,
+                        "HDF": 0.042959353087775154,
+                        "PWF": 0.4673253454774094,
+                        "OSF": 0.21211423569855314,
+                        "RNF": 0.07325387267008857
+                    },
+                    "posterior_entropy_bits": 1.9268582243906192
+                },
+                "NORMAL": {
+                    "marginal_probability": 0.7984652581584456,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.12886037842181278,
+                        "HDF": 0.3829960698783112,
+                        "PWF": 0.20323666477741395,
+                        "OSF": 0.24906706564800254,
+                        "RNF": 0.035839821274459574
+                    },
+                    "posterior_entropy_bits": 2.0500071356521046
+                },
+                "HIGH": {
+                    "marginal_probability": 0.11472294274954266,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.09277872609076487,
+                        "HDF": 0.16253848794310136,
+                        "PWF": 0.38577703842481337,
+                        "OSF": 0.1926103146173888,
+                        "RNF": 0.16629543292393154
+                    },
+                    "posterior_entropy_bits": 2.1624850871760017
+                }
+            },
+            "rank": 4
+        },
+        {
+            "test_id": "T1",
+            "test_name": "Air temperature",
+            "feature": "Air temperature [K]",
+            "initial_entropy_bits": 2.1317306570803423,
+            "expected_posterior_entropy_bits": 2.0632095232607752,
+            "expected_information_gain_bits": 0.06852113381956704,
+            "outcomes": {
+                "LOW": {
+                    "marginal_probability": 0.08006824113472906,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.17724628110290988,
+                        "HDF": 0.04657750284664536,
+                        "PWF": 0.3684979751112297,
+                        "OSF": 0.36796648764712697,
+                        "RNF": 0.039711753292087947
+                    },
+                    "posterior_entropy_bits": 1.8948115368207534
+                },
+                "NORMAL": {
+                    "marginal_probability": 0.7112018131404506,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.13968269483229478,
+                        "HDF": 0.2936511198178925,
+                        "PWF": 0.25410232106454334,
+                        "OSF": 0.25891410952269256,
+                        "RNF": 0.053649754762576905
+                    },
+                    "posterior_entropy_bits": 2.1491876356802813
+                },
+                "HIGH": {
+                    "marginal_probability": 0.20872994572482031,
+                    "posterior_fault_probabilities": {
+                        "TWF": 0.08498899095611533,
+                        "HDF": 0.5538771171969562,
+                        "PWF": 0.17669352992456638,
+                        "OSF": 0.12350707844102264,
+                        "RNF": 0.060933283481339445
+                    },
+                    "posterior_entropy_bits": 1.8348548485506004
+                }
+            },
+            "rank": 5
+        }
+    ],
+    "most_informative_test": {
+        "test_id": "T5",
+        "test_name": "Tool wear",
+        "expected_information_gain_bits": 0.5335787378841856
+    }
+}
