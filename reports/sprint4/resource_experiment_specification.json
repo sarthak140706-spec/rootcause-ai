@@ -1,0 +1,110 @@
+{
+    "experiment": "Sprint 4.1 - Resource-Constrained Diagnosis Specification",
+    "version": "1.0",
+    "created_at_utc": "2026-12-21T13:13:02.917439+00:00",
+    "research_question": "Does cost-aware adaptive diagnostic test selection improve diagnostic efficiency under a fixed resource budget?",
+    "dataset": {
+        "name": "AI4I 2020 Predictive Maintenance Dataset",
+        "sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+        "evaluation_cohort": "rca_test",
+        "expected_total_records": 65,
+        "fault_hypotheses": [
+            "TWF",
+            "HDF",
+            "PWF",
+            "OSF",
+            "RNF"
+        ],
+        "held_out_labels_used_for_selection": false,
+        "held_out_labels_used_for_probability_updates": false
+    },
+    "probability_model": {
+        "prior_source": "Sprint 2 training-derived fault priors",
+        "likelihood_source": "Sprint 2 training-derived conditional outcome probabilities",
+        "outcome_definitions": "Sprint 2 normal-training quantile boundaries",
+        "outcomes": [
+            "LOW",
+            "NORMAL",
+            "HIGH"
+        ],
+        "thresholds_refitted": false,
+        "probabilities_refitted": false
+    },
+    "resource_model": {
+        "type": "synthetic_normalized_fixed_costs",
+        "test_costs": {
+            "T1": 1,
+            "T2": 1,
+            "T3": 2,
+            "T4": 2,
+            "T5": 3
+        },
+        "primary_budget": 5,
+        "additional_budgets": [
+            2,
+            3,
+            7
+        ],
+        "budget_constraint": "Total selected test cost must not exceed the available budget."
+    },
+    "strategies": {
+        "adaptive_cost_aware": {
+            "description": "Recalculate expected information gain after each observation and select the highest EIG-per-cost affordable test.",
+            "selection_rule": "dynamic_eig_divided_by_cost"
+        },
+        "adaptive_eig_only": {
+            "description": "Recalculate expected information gain after each observation and select the highest-EIG affordable test.",
+            "selection_rule": "dynamic_eig"
+        },
+        "fixed_cost_aware": {
+            "description": "Follow the initial training-prior EIG-per-cost ranking, skipping tests that exceed the remaining budget.",
+            "selection_rule": "fixed_initial_eig_divided_by_cost"
+        },
+        "random_feasible": {
+            "description": "Randomly select one of the remaining affordable tests.",
+            "selection_rule": "uniform_random_affordable_test"
+        }
+    },
+    "random_baseline": {
+        "repetitions_per_record": 100,
+        "seed": 20261221,
+        "selection": "Uniform random selection among affordable remaining tests"
+    },
+    "evaluation": {
+        "primary_metrics": [
+            "top_1_accuracy",
+            "top_3_accuracy",
+            "macro_f1",
+            "posterior_entropy_bits",
+            "entropy_reduction_bits",
+            "mean_resource_consumption",
+            "budget_utilization",
+            "tests_selected"
+        ],
+        "additional_analysis": [
+            "per_class_precision_recall_f1",
+            "paired_bootstrap_confidence_intervals",
+            "budget_level_comparison",
+            "strategy_ablation"
+        ]
+    },
+    "reproducibility": {
+        "test_costs_are_fixed": true,
+        "random_seed": 20261221,
+        "random_repetitions_per_record": 100,
+        "same_held_out_records_for_all_strategies": true,
+        "same_sensor_observations_for_matching_tests": true
+    },
+    "methodological_limitations": [
+        "Synthetic costs are experimental assumptions, not industrial measurements.",
+        "Greedy EIG-per-cost selection is not guaranteed to be globally optimal.",
+        "Conditional independence between sensor outcomes may be violated.",
+        "The 65-record held-out cohort limits generalization.",
+        "Random repetitions on the same record are not independent machines."
+    ],
+    "source_artifacts": {
+        "diagnostic_test_definitions_sha256": "27cfbbb97d374c9db8b4ab35625e33d29bf9189c9783f1a153d440a44c3a11b2",
+        "fault_outcome_probabilities_sha256": "0b747958fafb82e0e012468647b1337209328f50fd10878138e5773f76e7f043"
+    },
+    "research_only": true
+}
