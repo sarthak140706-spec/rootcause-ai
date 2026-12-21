@@ -1,0 +1,183 @@
+{
+    "experiment": "Sprint 4.4 - Noisy and Unreliable Telemetry",
+    "version": "1.0",
+    "created_at_utc": "2026-12-21T13:42:38.200090+00:00",
+    "dataset_sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "research_question": "How do measurement noise and intermittent sensor-value corruption affect resource-constrained adaptive fault diagnosis?",
+    "training_reference": {
+        "cohort": "normal_train",
+        "record_count": 7714,
+        "held_out_data_used_for_statistics": false,
+        "sample_standard_deviation_ddof": 1,
+        "empirical_sampling_source": "normal_train"
+    },
+    "sensor_definitions": {
+        "T1": {
+            "feature": "Air temperature [K]",
+            "sample_count": 7714,
+            "mean": 299.97973813844953,
+            "standard_deviation_ddof_1": 1.9880514032809469,
+            "minimum": 295.3,
+            "maximum": 304.5,
+            "sampling_method": "Empirical sampling with replacement from normal_train observations.",
+            "lower_boundary": 297.4,
+            "upper_boundary": 302.6,
+            "resource_cost_units": 1,
+            "negative_values_clipped_to_zero": true
+        },
+        "T2": {
+            "feature": "Process temperature [K]",
+            "sample_count": 7714,
+            "mean": 310.0001296344309,
+            "standard_deviation_ddof_1": 1.4816190834037537,
+            "minimum": 305.8,
+            "maximum": 313.8,
+            "sampling_method": "Empirical sampling with replacement from normal_train observations.",
+            "lower_boundary": 308.1,
+            "upper_boundary": 311.9,
+            "resource_cost_units": 1,
+            "negative_values_clipped_to_zero": true
+        },
+        "T3": {
+            "feature": "Rotational speed [rpm]",
+            "sample_count": 7714,
+            "mean": 1540.915348716619,
+            "standard_deviation_ddof_1": 167.71973951595524,
+            "minimum": 1183.0,
+            "maximum": 2695.0,
+            "sampling_method": "Empirical sampling with replacement from normal_train observations.",
+            "lower_boundary": 1372.0,
+            "upper_boundary": 1748.0,
+            "resource_cost_units": 2,
+            "negative_values_clipped_to_zero": true
+        },
+        "T4": {
+            "feature": "Torque [Nm]",
+            "sample_count": 7714,
+            "mean": 39.57417682136375,
+            "standard_deviation_ddof_1": 9.482543454542038,
+            "minimum": 12.6,
+            "maximum": 70.0,
+            "sampling_method": "Empirical sampling with replacement from normal_train observations.",
+            "lower_boundary": 27.2,
+            "upper_boundary": 51.7,
+            "resource_cost_units": 2,
+            "negative_values_clipped_to_zero": true
+        },
+        "T5": {
+            "feature": "Tool wear [min]",
+            "sample_count": 7714,
+            "mean": 106.74799066632097,
+            "standard_deviation_ddof_1": 62.92234568207459,
+            "minimum": 0.0,
+            "maximum": 246.0,
+            "sampling_method": "Empirical sampling with replacement from normal_train observations.",
+            "lower_boundary": 20.0,
+            "upper_boundary": 193.0,
+            "resource_cost_units": 3,
+            "negative_values_clipped_to_zero": true
+        }
+    },
+    "experiment_A_gaussian_noise": {
+        "experiment_name": "Gaussian measurement noise",
+        "noise_levels": [
+            0.0,
+            0.1,
+            0.25,
+            0.5,
+            1.0
+        ],
+        "formula": "X_observed = max(0, X_original + Z * sigma * lambda)",
+        "distribution": "Standard normal",
+        "noise_scale": "Sensor-specific sample standard deviation calculated from normal_train.",
+        "independent_sensor_noise": true,
+        "noise_seed_base": 20261223,
+        "negative_measurements_clipped": true,
+        "repetitions_per_record_per_level": 100,
+        "expected_measurement_realizations": 32500,
+        "expected_strategy_budget_trajectories": 520000
+    },
+    "experiment_B_random_replacement": {
+        "experiment_name": "Intermittent random replacement contamination",
+        "corruption_probabilities": [
+            0.0,
+            0.05,
+            0.1,
+            0.2,
+            0.3
+        ],
+        "formula": "With probability p, replace the original measurement with an independent sample from the corresponding normal_train empirical distribution.",
+        "sampling_method": "Uniform random sampling with replacement from observed normal_train sensor values.",
+        "independent_sensor_corruption": true,
+        "corruption_seed_base": 120261223,
+        "repetitions_per_record_per_level": 100,
+        "expected_measurement_realizations": 32500,
+        "expected_strategy_budget_trajectories": 520000
+    },
+    "evaluation": {
+        "evaluation_cohort": "rca_test",
+        "expected_records": 65,
+        "resource_budgets": [
+            2,
+            3,
+            5,
+            7
+        ],
+        "strategies": [
+            "adaptive_cost_aware",
+            "adaptive_eig_only",
+            "fixed_cost_aware",
+            "random_feasible"
+        ],
+        "primary_metrics": [
+            "top1_accuracy",
+            "top3_accuracy",
+            "macro_f1",
+            "posterior_entropy_bits",
+            "entropy_reduction_bits",
+            "mean_resource_consumed",
+            "budget_utilization",
+            "tests_selected"
+        ],
+        "additional_metrics": [
+            "per_class_precision_recall_f1",
+            "maximum_posterior_probability",
+            "mean_measurement_corruption_count",
+            "measurement_corruption_rate",
+            "negative_value_clipping_count"
+        ]
+    },
+    "reproducibility": {
+        "random_seed_base": 20261223,
+        "noise_and_corruption_streams_independent": true,
+        "random_selection_stream_independent": true,
+        "same_measurements_across_strategies": true,
+        "same_measurements_across_budgets": true,
+        "same_held_out_records": true,
+        "repetitions_per_record_per_condition": 100
+    },
+    "experimental_controls": {
+        "training_priors_refitted": false,
+        "likelihoods_refitted": false,
+        "thresholds_refitted": false,
+        "held_out_data_used_for_noise_statistics": false,
+        "held_out_data_used_for_replacement_sampling": false,
+        "ground_truth_used_for_corruption": false,
+        "ground_truth_used_for_test_selection": false,
+        "ground_truth_used_for_bayesian_updates": false,
+        "resource_costs_changed": false,
+        "production_application_modified": false,
+        "research_only": true
+    },
+    "methodological_limitations": [
+        "Gaussian noise is a synthetic additive measurement-error model.",
+        "Random replacement contamination does not represent every sensor fault mechanism.",
+        "Replacement values are sampled from the normal_train empirical distribution.",
+        "Non-negative clipping introduces a boundary effect for physically non-negative measurements.",
+        "Conditional independence of diagnostic outcomes given fault hypotheses may be violated.",
+        "The 65-record held-out cohort limits generalization.",
+        "Repeated realizations on the same UDI are not independent machines.",
+        "Synthetic resource costs do not represent actual industrial costs.",
+        "Greedy information-gain selection is not guaranteed to be globally optimal."
+    ]
+}

@@ -1,0 +1,86 @@
+{
+    "experiment": "Sprint 4.4 - Intermittent random replacement contamination.",
+    "version": "1.0",
+    "dataset_sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "evaluation_cohort": "rca_test",
+    "evaluation_records": 65,
+    "fault_class_distribution": {
+        "TWF": 8,
+        "HDF": 21,
+        "PWF": 16,
+        "OSF": 16,
+        "RNF": 4
+    },
+    "experiment_type": "random_replacement",
+    "condition_levels": [
+        0.0,
+        0.05,
+        0.1,
+        0.2,
+        0.3
+    ],
+    "repetitions_per_record_per_level": 100,
+    "corruption_mechanism": "Each sensor measurement is independently replaced with probability p by a sample drawn with replacement from its normal_train empirical distribution.",
+    "training_statistics_cohort": "normal_train",
+    "training_statistics_record_count": 7714,
+    "measurement_realizations": 32500,
+    "strategy_budget_trajectories": 520000,
+    "resource_budgets": [
+        2,
+        3,
+        5,
+        7
+    ],
+    "strategies": [
+        "adaptive_cost_aware",
+        "adaptive_eig_only",
+        "fixed_cost_aware",
+        "random_feasible"
+    ],
+    "resource_costs": {
+        "T1": 1,
+        "T2": 1,
+        "T3": 2,
+        "T4": 2,
+        "T5": 3
+    },
+    "random_seed_base": 20261223,
+    "same_corrupted_measurements_across_strategies": true,
+    "same_corrupted_measurements_across_budgets": true,
+    "experimental_controls": {
+        "training_priors_refitted": false,
+        "likelihoods_refitted": false,
+        "thresholds_refitted": false,
+        "held_out_data_used_for_noise_statistics": false,
+        "held_out_data_used_for_replacement_sampling": false,
+        "ground_truth_used_for_corruption": false,
+        "ground_truth_used_for_test_selection": false,
+        "ground_truth_used_for_bayesian_updates": false,
+        "resource_costs_changed": false,
+        "production_application_modified": false,
+        "research_only": true
+    },
+    "limitations": [
+        "Synthetic sensor corruption does not represent every real-world sensor failure mechanism.",
+        "Gaussian noise is independently generated across sensors.",
+        "Random replacement contamination does not guarantee extreme outliers.",
+        "The empirical replacement distribution is derived from normal_train.",
+        "Conditional independence of diagnostic outcomes given fault hypotheses may be violated.",
+        "The 65-record evaluation cohort limits generalization.",
+        "Repeated simulations on the same UDI are not independent machines.",
+        "Resource costs are synthetic normalized experimental units.",
+        "Greedy information-gain selection is not guaranteed to be globally optimal."
+    ],
+    "actual_result_counts": {
+        "measurement_realizations": 32500,
+        "strategy_budget_trajectories": 520000,
+        "summary_groups": 80,
+        "per_class_rows": 400
+    },
+    "output_files": {
+        "record_results": "replacement_contamination_record_results.csv.gz",
+        "summary": "replacement_contamination_summary.csv",
+        "per_class": "replacement_contamination_per_class.csv",
+        "metadata": "replacement_contamination_metadata.json"
+    }
+}
