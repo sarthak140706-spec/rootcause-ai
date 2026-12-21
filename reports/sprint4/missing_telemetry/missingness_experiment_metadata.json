@@ -1,0 +1,86 @@
+{
+    "experiment": "Sprint 4.3 - MCAR Missing Telemetry Resource-Constrained Diagnosis",
+    "version": "1.0",
+    "dataset_sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "evaluation_cohort": "rca_test",
+    "evaluation_records": 65,
+    "fault_class_distribution": {
+        "TWF": 8,
+        "HDF": 21,
+        "PWF": 16,
+        "OSF": 16,
+        "RNF": 4
+    },
+    "missingness": {
+        "mechanism": "Missing Completely At Random",
+        "levels": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5
+        ],
+        "repetitions_per_record_per_level": 100,
+        "availability_rule": "Each test independently available with probability 1 - missingness_rate.",
+        "same_mask_across_strategies": true,
+        "same_mask_across_budgets": true,
+        "random_seed": 20261222
+    },
+    "resource_budgets": [
+        2,
+        3,
+        5,
+        7
+    ],
+    "resource_costs": {
+        "T1": 1,
+        "T2": 1,
+        "T3": 2,
+        "T4": 2,
+        "T5": 3
+    },
+    "strategies": [
+        "adaptive_cost_aware",
+        "adaptive_eig_only",
+        "fixed_cost_aware",
+        "random_feasible"
+    ],
+    "expected_missingness_realizations": 39000,
+    "expected_strategy_budget_trajectories": 624000,
+    "experimental_controls": {
+        "training_priors_refitted": false,
+        "likelihoods_refitted": false,
+        "thresholds_refitted": false,
+        "held_out_data_used_for_fitting": false,
+        "ground_truth_used_for_test_selection": false,
+        "ground_truth_used_for_bayesian_updates": false,
+        "missing_measurements_imputed": false,
+        "missing_measurements_treated_as_normal": false,
+        "unavailable_tests_consume_resource": false,
+        "unavailable_tests_update_posterior": false,
+        "random_selection_seeded": true,
+        "research_only": true
+    },
+    "methodological_assumptions": [
+        "Sensor availability follows an independent MCAR mechanism.",
+        "Diagnostic outcome likelihoods reuse the Sprint 2 training-derived probability model.",
+        "Diagnostic outcomes are conditionally independent given the fault hypothesis.",
+        "Resource costs are synthetic normalized experimental units.",
+        "Greedy information-gain selection is not guaranteed to be globally optimal.",
+        "The 65-record held-out cohort limits generalization.",
+        "Repeated missingness realizations on the same UDI are not independent machines."
+    ],
+    "actual_result_counts": {
+        "missingness_realizations": 39000,
+        "strategy_budget_trajectories": 624000,
+        "summary_groups": 96,
+        "per_class_rows": 480
+    },
+    "output_files": {
+        "record_results": "missing_telemetry_record_results.csv",
+        "summary": "missing_telemetry_summary.csv",
+        "per_class": "missing_telemetry_per_class.csv",
+        "metadata": "missingness_experiment_metadata.json"
+    }
+}
