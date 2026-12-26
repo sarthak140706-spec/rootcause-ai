@@ -1,0 +1,511 @@
+{
+  "document": {
+    "title": "RootCause AI - Research Integration Specification",
+    "version": "1.0",
+    "sprint": "5.1",
+    "status": "research_integration",
+    "created_date": "2026-12-22",
+    "purpose": "Consolidate frozen experimental evidence from Sprints 1-4 for comprehensive evaluation and IEEE paper preparation.",
+    "research_only": true
+  },
+  "research_direction": {
+    "title": "Information-Gain-Driven, Budget-Constrained and Reliability-Aware Diagnostic Experiment Selection",
+    "central_question": "How does adaptive diagnostic test selection perform under limited diagnostic resources and unreliable sensor observations?",
+    "research_dimensions": [
+      "Information-gain-driven diagnostic test selection",
+      "Resource-constrained test selection",
+      "Rule-based intervention verification",
+      "Missing telemetry",
+      "Additive Gaussian sensor noise",
+      "Random replacement contamination"
+    ]
+  },
+  "dataset": {
+    "name": "AI4I 2020 Predictive Maintenance Dataset",
+    "sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "total_records": 10000,
+    "normal_train_records": 7714,
+    "normal_test_records": 1929,
+    "rca_train_records": 259,
+    "rca_test_records": 65,
+    "held_out_fault_distribution": {
+      "HDF": 21,
+      "OSF": 16,
+      "PWF": 16,
+      "TWF": 8,
+      "RNF": 4
+    },
+    "fault_classes": [
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ],
+    "leakage_controls": {
+      "training_and_test_splits_separated": true,
+      "normal_training_used_for_threshold_fitting": true,
+      "held_out_labels_used_for_test_selection": false,
+      "held_out_labels_used_for_probability_updates": false,
+      "held_out_data_used_for_sensor_noise_statistics": false
+    },
+    "known_data_limitation": "RNF labels include 14 training records with Machine failure equal to zero. The existing fault labels were retained and this inconsistency documented."
+  },
+  "sprint_1_baseline": {
+    "status": "completed_and_frozen",
+    "source_artifacts": [
+      "reports/baseline/evaluation/baseline_metrics.json",
+      "reports/baseline"
+    ],
+    "method": {
+      "anomaly_threshold": "99th percentile of normal training anomaly scores",
+      "root_cause_classifier": "Nearest training failure centroid",
+      "test_data_used_for_fitting": false
+    },
+    "results": {
+      "root_cause_top1_accuracy": 0.7692,
+      "root_cause_top3_accuracy": 0.9077,
+      "root_cause_macro_f1": 0.69777,
+      "root_cause_balanced_accuracy": 0.67798,
+      "anomaly_threshold": 0.5979768733,
+      "anomaly_roc_auc": 0.8695535,
+      "anomaly_average_precision": 0.5611848,
+      "anomaly_precision": 0.7326733,
+      "anomaly_recall": 0.2182891,
+      "anomaly_f1": 0.3363636
+    },
+    "interpretation": "Baseline reference for comparison with the subsequent diagnostic selection framework."
+  },
+  "sprint_2_information_gain": {
+    "status": "completed_and_frozen",
+    "source_artifacts": [
+      "reports/sprint2/evaluation/experimental_summary.json",
+      "reports/sprint2/evaluation/per_step_metrics.csv",
+      "reports/sprint2/evaluation/per_class_performance.csv",
+      "reports/sprint2/evaluation/paired_bootstrap_confidence_intervals.csv",
+      "reports/sprint2/evaluation/adaptive_fixed_comparison.csv",
+      "reports/sprint2/evaluation/adaptive_random_paired_comparison.csv"
+    ],
+    "diagnostic_tests": {
+      "T1": {
+        "measurement": "Air temperature",
+        "unit": "K",
+        "low_threshold": 297.4,
+        "high_threshold": 302.6
+      },
+      "T2": {
+        "measurement": "Process temperature",
+        "unit": "K",
+        "low_threshold": 308.1,
+        "high_threshold": 311.9
+      },
+      "T3": {
+        "measurement": "Rotational speed",
+        "unit": "rpm",
+        "low_threshold": 1372,
+        "high_threshold": 1748
+      },
+      "T4": {
+        "measurement": "Torque",
+        "unit": "Nm",
+        "low_threshold": 27.2,
+        "high_threshold": 51.7
+      },
+      "T5": {
+        "measurement": "Tool wear",
+        "unit": "min",
+        "low_threshold": 20,
+        "high_threshold": 193
+      }
+    },
+    "threshold_fitting": "10th and 90th percentiles calculated using normal_train only.",
+    "probability_model": {
+      "prior_source": "rca_train",
+      "training_fault_counts": {
+        "TWF": 34,
+        "HDF": 85,
+        "PWF": 64,
+        "OSF": 62,
+        "RNF": 14
+      },
+      "smoothing": "Laplace smoothing",
+      "alpha": 1,
+      "conditional_independence_assumption": true
+    },
+    "initial_expected_information_gain_bits": {
+      "T5": 0.533579,
+      "T4": 0.459224,
+      "T3": 0.344133,
+      "T2": 0.07951,
+      "T1": 0.068521
+    },
+    "initial_fixed_order": [
+      "T5",
+      "T4",
+      "T3",
+      "T2",
+      "T1"
+    ],
+    "strategies": [
+      "adaptive",
+      "fixed_order",
+      "random"
+    ],
+    "held_out_records": 65,
+    "random_repetitions_per_record": 100,
+    "random_seed_base": 20261220,
+    "key_results": {
+      "adaptive_one_test": {
+        "top1_accuracy": 0.5230769,
+        "top3_accuracy": 0.9538462,
+        "posterior_entropy_bits": 1.6037002,
+        "entropy_reduction_bits": 0.5280305
+      },
+      "adaptive_two_tests": {
+        "top1_accuracy": 0.6615385,
+        "top3_accuracy": 0.9538462,
+        "posterior_entropy_bits": 1.2070577,
+        "entropy_reduction_bits": 0.9246729
+      },
+      "adaptive_five_tests": {
+        "top1_accuracy": 0.6923077,
+        "top3_accuracy": 0.9538462,
+        "macro_f1": 0.6438,
+        "posterior_entropy_bits": 0.9547671,
+        "entropy_reduction_bits": 1.1769635
+      },
+      "random_one_test": {
+        "top1_accuracy": 0.4243077,
+        "top3_accuracy": 0.8743077,
+        "posterior_entropy_bits": 1.8451203,
+        "entropy_reduction_bits": 0.2866104
+      },
+      "baseline_five_test_comparison": {
+        "baseline_top1_accuracy": 0.7692,
+        "adaptive_top1_accuracy": 0.6923077,
+        "baseline_top3_accuracy": 0.9077,
+        "adaptive_top3_accuracy": 0.9538462,
+        "baseline_macro_f1": 0.69777,
+        "adaptive_macro_f1": 0.6438
+      }
+    },
+    "bootstrap_analysis": {
+      "source": "reports/sprint2/evaluation/paired_bootstrap_confidence_intervals.csv",
+      "iterations": 10000,
+      "confidence_level": 0.95,
+      "method": "Paired percentile bootstrap",
+      "random_seed": 42,
+      "resampling_unit": "UDI",
+      "random_replicates": "Averaged within each UDI before paired comparison",
+      "pairing": "Same held-out UDI across adaptive, fixed and random strategies",
+      "interpretation": "Adaptive selection shows statistically supported advantages over random selection for several intermediate-budget metrics. Adaptive and fixed strategies are largely identical at early steps and converge at the final step."
+    },
+    "limitations": [
+      "Only 65 held-out records.",
+      "Random repetitions are not independent machines.",
+      "Conditional independence between diagnostic outcomes is assumed.",
+      "Adaptive and fixed strategies converge after all five tests.",
+      "The adaptive method does not outperform the baseline on every metric.",
+      "Class-level performance is uneven, particularly for PWF and RNF."
+    ]
+  },
+  "sprint_3_intervention_verification": {
+    "status": "completed_and_frozen",
+    "source_artifacts": [
+      "reports/sprint3/intervention_evaluation/intervention_summary.json",
+      "reports/sprint3/robustness_evaluation/robustness_summary.json",
+      "reports/sprint3/robustness_evaluation/robustness_overall_summary.csv",
+      "reports/sprint3/boundary_sensitivity/boundary_sensitivity_summary.json",
+      "reports/sprint3/boundary_sensitivity/boundary_sensitivity_scenario_summary.csv"
+    ],
+    "intervention_method": "Deterministic, dataset-rule-based simulated interventions",
+    "supported_faults": [
+      "HDF",
+      "PWF",
+      "TWF",
+      "OSF"
+    ],
+    "excluded_fault": "RNF",
+    "supported_records": 61,
+    "excluded_records": 4,
+    "baseline_results": {
+      "target_verified": 61,
+      "verification_rate": 1.0,
+      "all_rule_indicators_cleared": 45,
+      "all_rule_indicator_clearance_rate": 0.7377,
+      "cross_fault_activations": 1
+    },
+    "fault_specific_clearance_rates": {
+      "HDF": 0.9048,
+      "OSF": 0.1875,
+      "PWF": 0.9375,
+      "TWF": 1.0
+    },
+    "robustness": {
+      "method": "Synthetic multiplicative sensor perturbation",
+      "perturbation_levels": [
+        0.0,
+        0.001,
+        0.005,
+        0.01
+      ],
+      "repetitions_per_nonzero_level": 100,
+      "total_evaluations": 18361,
+      "conditional_verification_approximately": 0.998
+    },
+    "boundary_sensitivity": {
+      "method": "One-parameter-at-a-time threshold sensitivity",
+      "scenarios": 43,
+      "evaluations_per_scenario": 61,
+      "total_evaluations": 2623,
+      "adjustments_percent": [
+        -5,
+        -2,
+        -1,
+        1,
+        2,
+        5
+      ],
+      "combined_threshold_variations": false,
+      "baseline_reproduction_audit_passed": true
+    },
+    "limitations": [
+      "Ground-truth fault labels assign interventions.",
+      "Intervention verification is not end-to-end diagnostic accuracy.",
+      "Simulated rule clearance is not physical machine recovery.",
+      "Thresholds reproduce dataset rules and are not certified industrial safety limits.",
+      "TWF uses a wear threshold proxy.",
+      "Only three Type H records occur in the supported held-out cohort.",
+      "No Type H OSF records are present.",
+      "Boundary analysis does not evaluate simultaneous threshold interactions."
+    ]
+  },
+  "sprint_4_resource_and_reliability": {
+    "status": "completed_and_frozen",
+    "source_artifacts": [
+      "reports/sprint4/resource_experiment_specification.json",
+      "reports/sprint4/missing_telemetry/missingness_experiment_metadata.json",
+      "reports/sprint4/missing_telemetry/missing_telemetry_summary.csv",
+      "reports/sprint4/sensor_corruption_experiment_metadata.json",
+      "reports/sprint4/sensor_noise/sensor_noise_metadata.json",
+      "reports/sprint4/sensor_noise/sensor_noise_summary.csv",
+      "reports/sprint4/unreliable_telemetry/replacement_contamination_metadata.json",
+      "reports/sprint4/unreliable_telemetry/replacement_contamination_summary.csv",
+      "reports/sprint4/sensor_corruption_summary.csv"
+    ],
+    "resource_model": {
+      "type": "synthetic_normalized_fixed_costs",
+      "test_costs": {
+        "T1": 1,
+        "T2": 1,
+        "T3": 2,
+        "T4": 2,
+        "T5": 3
+      },
+      "budgets": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "primary_budget": 5,
+      "strategies": [
+        "adaptive_cost_aware",
+        "adaptive_eig_only",
+        "fixed_cost_aware",
+        "random_feasible"
+      ]
+    },
+    "missing_telemetry": {
+      "mechanism": "Missing Completely At Random",
+      "levels": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "repetitions_per_record_per_level": 100,
+      "random_seed": 20261222,
+      "measurement_realizations": 39000,
+      "strategy_budget_trajectories": 624000,
+      "same_mask_across_strategies_and_budgets": true,
+      "imputation": false,
+      "unavailable_tests_consume_resource": false,
+      "example_budget_5_result": {
+        "adaptive_cost_aware_top1_at_zero_missingness": 0.6462,
+        "adaptive_cost_aware_top1_at_50_percent_missingness": 0.5389,
+        "top3_remained_approximately": 0.912
+      }
+    },
+    "gaussian_sensor_noise": {
+      "multipliers": [
+        0.0,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "repetitions_per_record_per_level": 100,
+      "random_seed_base": 20261223,
+      "measurement_realizations": 32500,
+      "strategy_budget_trajectories": 520000,
+      "mechanism": "max(0, original_measurement + Gaussian_noise * normal_train_sensor_standard_deviation * multiplier)",
+      "adaptive_cost_aware_budget_5_top1": {
+        "0.0": 0.6462,
+        "0.1": 0.622,
+        "0.25": 0.5852,
+        "0.5": 0.5274,
+        "1.0": 0.4714
+      }
+    },
+    "random_replacement_contamination": {
+      "probabilities": [
+        0.0,
+        0.05,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "repetitions_per_record_per_level": 100,
+      "random_seed_base": 20261223,
+      "measurement_realizations": 32500,
+      "strategy_budget_trajectories": 520000,
+      "mechanism": "Independent per-sensor replacement with a sample drawn from that sensor's normal_train empirical distribution."
+    },
+    "combined_sensor_corruption": {
+      "measurement_realizations": 65000,
+      "strategy_budget_trajectories": 1040000
+    },
+    "experimental_controls": {
+      "training_priors_refitted": false,
+      "likelihoods_refitted": false,
+      "thresholds_refitted": false,
+      "held_out_data_used_for_fitting": false,
+      "ground_truth_used_for_test_selection": false,
+      "ground_truth_used_for_bayesian_updates": false,
+      "same_corrupted_measurements_across_strategies_and_budgets": true
+    },
+    "limitations": [
+      "Resource costs are synthetic assumptions, not measured industrial costs.",
+      "Greedy EIG-per-cost selection is not guaranteed globally optimal.",
+      "MCAR does not represent every real telemetry failure mechanism.",
+      "Gaussian noise and random replacement are synthetic corruption models.",
+      "Random replacement does not guarantee extreme outliers.",
+      "The 65-record held-out cohort limits generalization.",
+      "Repeated simulations on the same UDI are not independent machines.",
+      "Conditional independence assumptions may be violated."
+    ]
+  },
+  "cross_sprint_evaluation_policy": {
+    "primary_evaluation_cohort": "rca_test",
+    "held_out_record_count": 65,
+    "primary_metrics": [
+      "top1_accuracy",
+      "top3_accuracy",
+      "macro_f1",
+      "posterior_entropy_bits",
+      "entropy_reduction_bits",
+      "mean_resource_consumption",
+      "budget_utilization",
+      "tests_selected"
+    ],
+    "additional_metrics": [
+      "per_class_precision",
+      "per_class_recall",
+      "per_class_f1",
+      "verification_rate",
+      "cross_fault_activation_rate",
+      "all_rule_indicator_clearance_rate",
+      "no_test_trajectory_rate"
+    ],
+    "comparison_rules": [
+      "Compare strategies only under matching experimental conditions.",
+      "Keep budget, corruption level and missingness level explicit.",
+      "Do not treat repeated simulations of the same UDI as independent machines.",
+      "Do not combine intervention verification metrics with diagnostic classification accuracy.",
+      "Do not compare synthetic resource units with real monetary or industrial costs.",
+      "Report per-class results alongside aggregate metrics.",
+      "Distinguish record-level bootstrap uncertainty from simulation repetitions."
+    ]
+  },
+  "research_limitations": [
+    "The main evaluation cohort contains only 65 held-out records.",
+    "The dataset is synthetic and does not establish industrial deployment validity.",
+    "The Bayesian diagnostic model assumes conditional independence of sensor outcomes given a fault.",
+    "Greedy information-gain selection is not guaranteed to find a globally optimal test sequence.",
+    "Resource costs are synthetic normalized units.",
+    "Intervention experiments are rule-based simulations rather than physical interventions.",
+    "Sensor corruption experiments are synthetic and do not cover all real sensor failure modes.",
+    "Repeated stochastic evaluations on the same UDI do not represent independent machines.",
+    "Class imbalance and small RNF support affect per-class reliability."
+  ],
+  "claims_policy": {
+    "supported_claims": [
+      "Adaptive diagnostic selection can outperform random selection at certain intermediate test budgets in the evaluated cohort.",
+      "Adaptive and fixed strategies converge after all five diagnostic tests in Sprint 2.",
+      "Cost-aware strategies can be evaluated under explicit synthetic resource constraints.",
+      "Missing telemetry and sensor corruption affect diagnostic performance under the tested simulation conditions.",
+      "The experiments provide controlled, reproducible evidence on the AI4I evaluation cohort."
+    ],
+    "unsupported_claims": [
+      "The system is proven superior to all diagnostic strategies.",
+      "The system is validated for real industrial deployment.",
+      "Simulated interventions prove physical fault recovery.",
+      "Synthetic resource costs represent actual industrial costs.",
+      "Repeated simulation counts represent independent machine populations.",
+      "The method is globally optimal.",
+      "The findings generalize to all manufacturing environments."
+    ]
+  },
+  "sprint_5_plan": {
+    "5.1": {
+      "name": "Research Integration",
+      "deliverable": "reports/sprint5/research_integration_specification.json",
+      "status": "being_created"
+    },
+    "5.2": {
+      "name": "Comprehensive Experimental Evaluation",
+      "planned_outputs": [
+        "Cross-sprint strategy comparisons",
+        "Budget-level evaluation",
+        "Missingness and corruption comparisons",
+        "Consistent result tables"
+      ],
+      "status": "pending"
+    },
+    "5.3": {
+      "name": "Statistical Analysis and Robustness",
+      "planned_outputs": [
+        "Appropriate uncertainty estimates",
+        "Paired statistical comparisons",
+        "Effect-size analysis where appropriate",
+        "Robustness interpretation",
+        "Limitations analysis"
+      ],
+      "status": "pending"
+    },
+    "5.4": {
+      "name": "IEEE Paper Preparation",
+      "planned_outputs": [
+        "Abstract",
+        "Introduction",
+        "Related work",
+        "Methodology",
+        "Experimental setup",
+        "Results and discussion",
+        "Limitations",
+        "Conclusion and references"
+      ],
+      "status": "pending"
+    }
+  },
+  "integrity_rules": {
+    "sprints_1_to_4_are_frozen": true,
+    "original_experiment_outputs_must_not_be_modified": true,
+    "new_integration_outputs_must_be_written_under_reports_sprint5": true,
+    "all_results_must_be_traceable_to_source_artifacts": true,
+    "unknown_values_must_not_be_invented": true
+  }
+}

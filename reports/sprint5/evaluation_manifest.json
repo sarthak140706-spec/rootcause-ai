@@ -1,0 +1,108 @@
+{
+  "sprint": "5.2",
+  "title": "Integrated Experimental Evaluation",
+  "generated_at_utc": "2026-12-22T13:24:09.130804+00:00",
+  "status": "completed",
+  "dataset": {
+    "name": "AI4I 2020 Predictive Maintenance Dataset",
+    "sha256": "4dc799b6883b14b6950d186bf4ed17b56b42adb1bace0113d54bdcd51e5fea3f",
+    "evaluation_cohort": "rca_test",
+    "evaluation_records": 65
+  },
+  "source_artifacts": {
+    "sprint2": {
+      "path": "reports/sprint2/evaluation/experimental_summary.json",
+      "sha256": "a0b0c918fe36bf01879552e38fcbec6b52737a05b61f4a173d23fefbc9475e52",
+      "size_bytes": 13109
+    },
+    "missing_telemetry": {
+      "path": "reports/sprint4/missing_telemetry/missing_telemetry_summary.csv",
+      "sha256": "1f3aaaf889c5bbbec3aa49cf62cb88564a9ea60f919d392e2a04b920cafb7f4c",
+      "size_bytes": 19871
+    },
+    "gaussian_noise": {
+      "path": "reports/sprint4/sensor_noise/sensor_noise_summary.csv",
+      "sha256": "35006577d0feffead59b5ce9cb15f405eac85f1fa7c11d41260572fbfcc6cb45",
+      "size_bytes": 15086
+    },
+    "random_replacement": {
+      "path": "reports/sprint4/unreliable_telemetry/replacement_contamination_summary.csv",
+      "sha256": "41dea46df6790f3171707331127b7259085436429d36256b62b5a4cfc580351e",
+      "size_bytes": 16434
+    },
+    "intervention": {
+      "path": "reports/sprint3/intervention_evaluation/intervention_summary.json",
+      "sha256": "73796f924242a43258c1ffff8c41ba3e840f9684876c6781df1670f99789303c",
+      "size_bytes": 2025
+    }
+  },
+  "outputs": {
+    "integrated_diagnostic_performance.csv": {
+      "rows": 271,
+      "sprint2_rows": 15,
+      "sprint4_rows": 256,
+      "sha256": "2889161fe7ab0089108e712ffa9a2c61c1e5cc81597e8497eaddebeb8a3816ae"
+    },
+    "integrated_intervention_verification.csv": {
+      "rows": 5,
+      "sha256": "eb689040173ffb4db2a9714abff0947e8b1d15956d6bed88c1bef5485a1fa4ae"
+    }
+  },
+  "normalization": {
+    "sprint2_budget": "Number of diagnostic tests completed.",
+    "sprint4_budget": "Synthetic normalized resource units.",
+    "missing_telemetry_condition_type": "missing_telemetry",
+    "gaussian_noise_condition_type": "gaussian_noise",
+    "random_replacement_condition_type": "random_replacement",
+    "missing_telemetry_level_source_column": "missingness_rate",
+    "other_condition_level_source_column": "condition_level",
+    "unavailable_metrics": "Preserved as null; no values imputed."
+  },
+  "metric_interpretation": {
+    "top1_accuracy": "Mean proportion of held-out records with correct top-1 fault prediction.",
+    "top3_accuracy": "Mean proportion of held-out records with the true fault among the top three predictions.",
+    "macro_f1": "Macro-averaged F1 score as reported by the source experiment.",
+    "posterior_entropy_bits": "Mean posterior entropy in bits.",
+    "entropy_reduction_bits": "Mean reduction in posterior entropy in bits.",
+    "record_evaluations": "Number of record-level simulation evaluations. Repeated evaluations are not independent machines."
+  },
+  "intervention_evaluation": {
+    "oracle_conditioned_intervention_assignment": true,
+    "end_to_end_diagnostic_accuracy_evaluated": false,
+    "research_only": true,
+    "limitations": [
+      "Ground-truth labels assign interventions.",
+      "Results do not measure diagnostic prediction accuracy.",
+      "TWF wear threshold is a proxy, not exact event reconstruction.",
+      "Rule-indicator clearance is not physical machine validation.",
+      "The AI4I dataset is a synthetic tabular dataset."
+    ]
+  },
+  "evaluation_policy": [
+    "Sprint 2 and Sprint 4 diagnostic results are retained as separate experiments.",
+    "Different budget types are not treated as directly interchangeable.",
+    "Sprint 3 intervention verification is kept separate from diagnostic prediction metrics.",
+    "Repeated stochastic simulations on the same held-out records are not independent machine observations.",
+    "No source experiment files are modified by this integration script.",
+    "No missing metric values are estimated or imputed."
+  ],
+  "limitations": [
+    "The held-out evaluation cohort contains 65 records.",
+    "Sprint 4 uses repeated stochastic simulations on the same held-out records.",
+    "Synthetic corruption conditions do not represent every real-world sensor failure.",
+    "Resource costs are synthetic normalized units.",
+    "Conditional independence assumptions remain in the Bayesian diagnostic model.",
+    "Sprint 3 interventions are synthetic rule-based simulations, not physical machine interventions.",
+    "Sprint 3 intervention assignment is oracle-conditioned on ground-truth labels."
+  ],
+  "validation": {
+    "source_artifacts_present": true,
+    "source_dataset_hashes_verified": true,
+    "diagnostic_expected_rows": 271,
+    "diagnostic_actual_rows": 271,
+    "intervention_expected_rows": 5,
+    "intervention_actual_rows": 5,
+    "diagnostic_duplicate_keys": 0,
+    "output_readback_verified": true
+  }
+}

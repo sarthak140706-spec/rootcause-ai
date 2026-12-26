@@ -1,0 +1,6 @@
+scope,fault,records,verified,verification_rate,all_rule_indicators_cleared,system_rule_indicator_clearance_rate,newly_activated_cross_conditions
+overall,ALL_SUPPORTED,61,61,1.0,45,0.7377049180327869,1.0
+per_fault,HDF,21,21,1.0,19,0.9047619047619048,
+per_fault,OSF,16,16,1.0,3,0.1875,
+per_fault,PWF,16,16,1.0,15,0.9375,
+per_fault,TWF,8,8,1.0,8,1.0,

@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from datetime import datetime, timezone
 import tempfile
 
@@ -47,6 +47,8 @@ from backend.core.simulation.simulator import (
 )
 
 
+
+from backend.api.research import router as research_router
 # ============================================================
 # Paths
 # ============================================================
@@ -79,6 +81,8 @@ app = FastAPI(
 )
 
 
+
+app.include_router(research_router)
 # ============================================================
 # CORS
 # ============================================================
@@ -95,6 +99,14 @@ if settings.environment.lower() == "development":
         "http://127.0.0.1:5173"
     )
 
+    lan_origin = (
+        "http://192.168.137.1:5173"
+    )
+
+    if lan_origin not in allowed_origins:
+        allowed_origins.append(
+            lan_origin
+        )
     if local_origin not in allowed_origins:
         allowed_origins.append(
             local_origin
@@ -1470,3 +1482,4 @@ def report(
                 )
         },
     )
+

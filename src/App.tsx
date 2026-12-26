@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -11,6 +11,7 @@ import {
   Download,
   FileDown,
   FileText,
+  FlaskConical,
   Gauge,
   History,
   Info,
@@ -43,6 +44,7 @@ import {
 } from "recharts";
 
 import { api, USE_MOCKS } from "./services/api";
+import ResearchDashboard from "./ResearchDashboard";
 
 import type {
   DashboardData,
@@ -59,7 +61,8 @@ type Page =
   | "Investigation Detail"
   | "Explainability"
   | "Recommendations"
-  | "Reports";
+  | "Reports"
+  | "Research";
 
 type SimulationResult = FailureScenario & {
   scenario_name?: string;
@@ -76,6 +79,7 @@ const nav = [
   ["Explainability", Sparkles],
   ["Recommendations", ShieldCheck],
   ["Reports", FileText],
+  ["Research", FlaskConical],
 ] as const;
 
 const trend = [
@@ -249,7 +253,7 @@ function Dashboard({
 
             <p>
               {simulation.asset.name}
-              {" · "}
+              {" Â· "}
               {simulation.scenario_name ?? simulation.scenario}
             </p>
           </div>
@@ -297,7 +301,7 @@ function Dashboard({
         <Card className="chart-card wide">
           <Title
             title="Operational Health Trend"
-            detail="Aggregate score · last 12 hours"
+            detail="Aggregate score Â· last 12 hours"
           />
 
           <Chart>
@@ -349,9 +353,9 @@ function Dashboard({
           )}
 
           <div className="legend">
-            <span>● Critical</span>
-            <span>● High</span>
-            <span>● Medium</span>
+            <span>â— Critical</span>
+            <span>â— High</span>
+            <span>â— Medium</span>
           </div>
         </Card>
       </section>
@@ -407,7 +411,7 @@ function Dashboard({
                   <div>
                     <small>
                       <b>{x.severity}</b>
-                      {" · "}
+                      {" Â· "}
                       {x.asset.name}
                     </small>
 
@@ -512,9 +516,9 @@ function UploadPage({
               <b>{uploaded.filename}</b>
               <p>
                 {uploaded.rows.toLocaleString()}
-                {" rows · "}
+                {" rows Â· "}
                 {uploaded.columns}
-                {" columns · "}
+                {" columns Â· "}
                 {uploaded.size}
               </p>
             </div>
@@ -691,7 +695,7 @@ function InvestigationList({
             <b className="cyan">
               {x.root_cause.confidence
                 ? `${Math.round(x.root_cause.confidence * 100)}%`
-                : "—"}
+                : "â€”"}
             </b>
           </button>
         ))}
@@ -714,7 +718,7 @@ function Evidence({ investigation }: { investigation: InvestigationResponse }) {
             <span>{e.type ?? "evidence"}</span>
             <b>{e.change ?? ""}</b>
             <p>{e.description}</p>
-            <small>RELEVANCE · {Math.round(e.importance * 100)}%</small>
+            <small>RELEVANCE Â· {Math.round(e.importance * 100)}%</small>
           </div>
         ))}
       </div>
@@ -727,7 +731,7 @@ function Result({ investigation }: { investigation: InvestigationResponse }) {
 
   return (
     <Card className="result">
-      <p className="eyebrow green">● Root cause identified</p>
+      <p className="eyebrow green">â— Root cause identified</p>
 
       <h2>{investigation.root_cause.name}</h2>
 
@@ -810,13 +814,13 @@ function Detail({
             "Started",
             investigation.started_at
               ? new Date(investigation.started_at).toLocaleTimeString()
-              : "—",
+              : "â€”",
           ],
           [
             "Completed",
             investigation.completed_at
               ? new Date(investigation.completed_at).toLocaleTimeString()
-              : "—",
+              : "â€”",
           ],
         ].map(([a, b]) => (
           <div key={String(a)}>
@@ -850,7 +854,7 @@ function Detail({
                   </header>
 
                   <b>{a.name}</b>
-                  <small>“{a.question ?? "Investigation step"}”</small>
+                  <small>â€œ{a.question ?? "Investigation step"}â€</small>
                   <p>{a.result}</p>
                 </div>
               </div>
@@ -953,7 +957,7 @@ function Explain({
           detail="Human-readable interpretation of the investigation"
         />
 
-        <blockquote>“{explanationText}”</blockquote>
+        <blockquote>â€œ{explanationText}â€</blockquote>
       </Card>
 
       <Card className="evidence-wrap">
@@ -1141,7 +1145,7 @@ function Reports({
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search reports, assets, or root causes…"
+            placeholder="Search reports, assets, or root causesâ€¦"
           />
         </label>
 
@@ -1177,7 +1181,7 @@ function Reports({
                   <td>
                     {r.completed_at
                       ? new Date(r.completed_at).toLocaleDateString()
-                      : "—"}
+                      : "â€”"}
                   </td>
 
                   <td>{r.asset.name}</td>
@@ -1279,7 +1283,7 @@ function Simulation({
         ) : (
           <>
             <div className="anomaly">
-              SIMULATED FAILURE · {simulation?.asset.name ?? "Machine"}
+              SIMULATED FAILURE Â· {simulation?.asset.name ?? "Machine"}
             </div>
 
             <div className="sim-values">
@@ -1289,7 +1293,7 @@ function Simulation({
 
                   <span>
                     <s>{p.previous}</s>
-                    {" → "}
+                    {" â†’ "}
                     <b>
                       {p.current} {p.unit}
                     </b>
@@ -1473,7 +1477,7 @@ export function App() {
 
           <small>
             {USE_MOCKS
-              ? "Mock data · API ready"
+              ? "Mock data Â· API ready"
               : apiOnline
                 ? "Connected to FastAPI"
                 : "Backend connection unavailable"}
@@ -1555,6 +1559,8 @@ export function App() {
           {page === "Reports" && (
             <Reports toast={toast} investigations={investigations} />
           )}
+
+          {page === "Research" && <ResearchDashboard />}
         </div>
       </main>
 
@@ -1577,3 +1583,7 @@ export function App() {
     </div>
   );
 }
+
+
+
+
